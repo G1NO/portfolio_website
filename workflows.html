@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflows for people who build training — Gino DeFalco</title>
+<meta name="description" content="One tested AI workflow a week for instructional designers and trainers. The prompt, a before-and-after, and what the AI got wrong.">
+<meta property="og:title" content="AI workflows for people who build training">
+<meta property="og:description" content="Free. First up: turn an SOP into a one-page job aid.">
+<meta property="og:url" content="https://work.ginodefalco.com/workflows">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same colors and type as index.html */
+  :root{
+    --bg:#0f0d0b; --band:#16130f; --card:#1d1914; --card2:#231e18;
+    --ink:#f2ece2; --muted:#a89e8f; --line:#2e281f;
+    --amber:#e3913f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0;font-weight:700}
+  section{padding:84px 0}
+  section h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px;max-width:22ch}
+  .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .lead{font-size:18.5px;color:var(--muted);max-width:60ch;margin:0}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,13,11,.9);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:20px}
+  nav .name{font-family:Fraunces,serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+  nav .back{color:var(--muted);text-decoration:none;font-size:14.5px;padding:10px 0}
+  nav .back:hover{color:var(--amber)}
+
+  .hero{padding:96px 0 88px;background:radial-gradient(640px 420px at 85% 30%,rgba(227,145,63,.18),transparent 70%)}
+  .hero h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.01em;max-width:18ch;text-wrap:balance}
+  .hero p{font-size:19px;color:var(--muted);max-width:56ch;margin:24px 0 32px}
+
+  form{display:flex;flex-wrap:wrap;gap:12px;max-width:560px}
+  form label{flex-basis:100%;font-weight:600;font-size:15px}
+  input[type=email]{flex:1 1 240px;min-width:0;min-height:50px;padding:0 16px;border-radius:8px;border:1px solid #6b5f4c;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+  input::placeholder{color:var(--muted)}
+  button{min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--amber);color:#1a120a;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  .small{flex-basis:100%;margin:0!important;font-size:14.5px!important;color:var(--muted)}
+  .msg{flex-basis:100%;margin:0!important;font-size:16px!important;font-weight:600;color:var(--ink)!important}
+  .msg:empty{display:none}
+
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+  .ba>div{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--card)}
+  .ba .after{border-color:var(--amber)}
+  .ba h3{font-size:21px;margin-bottom:14px}
+  .ba p{margin:0 0 14px}
+  .ba .before p{color:var(--muted);font-size:15.5px}
+  .ba ol{margin:0;padding-left:22px}
+  .ba li{margin-bottom:10px}
+  .caught{margin-top:20px;border-radius:14px;padding:28px;background:var(--card2);border:1px solid var(--line)}
+  .caught h3{font-size:21px;margin-bottom:8px}
+  .caught p{margin:0;max-width:66ch}
+  .fine{color:var(--muted);font-size:14.5px;margin:18px 0 0}
+
+  .rows{margin:36px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .rows li{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .rows b{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.3}
+  .rows span{color:var(--muted)}
+  .rows em{font:600 13.5px Inter,system-ui,sans-serif;color:var(--amber);display:block;margin-top:4px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .two p{color:var(--muted);margin:0 0 16px}
+  .end form{margin-top:30px}
+  footer{color:var(--muted);font-size:14px;padding:32px 0 44px;border-top:1px solid var(--line)}
+
+  @media (max-width:780px){
+    section{padding:64px 0}
+    .hero{padding:56px 0 64px}
+    .ba,.two,.rows li{grid-template-columns:1fr}
+    .two{gap:44px}
+    form button{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="index.html">Gino DeFalco</a>
+    <a class="back" href="index.html#work">My portfolio</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <h1>Turn the documents you already have into training people use.</h1>
+    <p>I build AI workflows for people who make training. Every week I send one I've tested: the prompt, a before-and-after, and what the AI got wrong.</p>
+    <form class="signup">
+      <label for="email1">Get the first one free: SOP to one-page job aid</label>
+      <input id="email1" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <button type="submit">Send me the first one</button>
+      <p class="small">One email a week. Unsubscribe any time.</p>
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+</header>
+
+<!-- VIDEO: when the SOP to Job Aid video is finished, it goes here, above the example. -->
+
+<section class="band">
+  <div class="wrap">
+    <h2>What the first one does</h2>
+    <p class="lead">You paste in a procedure nobody reads. You get one page someone can use in the middle of the job, plus questions about what the procedure leaves out.</p>
+    <div class="ba">
+      <div class="before">
+        <h3>The SOP</h3>
+        <p>3.3 Verify the purchase date. Returns are accepted within 30 days of purchase. Electronics are accepted within 15 days. Items outside the window may be eligible for store credit at the manager's discretion.</p>
+        <p>3.5 Refunds are issued to the original form of payment. Cash refunds over $200 require shift lead approval with their PIN.</p>
+      </div>
+      <div class="after">
+        <h3>The job aid</h3>
+        <ol>
+          <li><strong>Check the purchase date.</strong> 30 days for most items, 15 for electronics.</li>
+          <li><strong>Too late?</strong> Ask the manager about store credit.</li>
+          <li><strong>Refund the way they paid.</strong> Cash over $200 needs the shift lead's PIN.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="caught">
+      <h3>And the question it should make you ask</h3>
+      <p>Cash refunds over $200 need approval. What about a $900 refund to a card? The SOP doesn't say, so somebody at the register has to guess.</p>
+    </div>
+    <p class="fine">Example from a made-up store procedure, shortened to fit.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What's coming</h2>
+    <p class="lead">Each one starts with something already on your desk.</p>
+    <ul class="rows">
+      <li><b>SOP to job aid<em>First email</em></b><span>One page, plain language, for the person doing the work.</span></li>
+      <li><b>Quiz questions that test decisions</b><span>Less "which of these is the definition," more "what would you do next?"</span></li>
+      <li><b>Expert interview to course outline</b><span>Takes a rambling transcript and finds the course inside it.</span></li>
+      <li><b>Objectives you can measure</b><span>Swaps "understand the policy" for something you can watch a person do.</span></li>
+      <li><b>Policy to scenario</b><span>Turns a rule into a situation where someone has to use it.</span></li>
+      <li><b>Slide deck to Rise outline</b><span>Sorts old slides into what to keep, what to cut and what should be practice.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Who's sending this</h2>
+      <p>I'm Gino DeFalco, an instructional designer and Army veteran. I built training at Southern California Edison, and I've taught data science and machine learning to adults.</p>
+      <p>I like AI for this work. I also check everything it gives me, and I'll show you where it slips.</p>
+      <p><a href="index.html#work">See my work</a></p>
+    </div>
+    <div>
+      <h2>Before you paste</h2>
+      <p>Check your company's AI policy first. Take out names, customer details and anything confidential.</p>
+      <p>Then have someone who knows the process read the result before anybody uses it. The AI does the rewriting. You still own what's right.</p>
+      <p>You'll need your own account with an AI like Claude or ChatGPT.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Got an SOP nobody reads?</h2>
+    <p class="lead">Start with that one.</p>
+    <form class="signup">
+      <label for="email2">Your email</label>
+      <input id="email2" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <button type="submit">Send me the first one</button>
+      <p class="small">One email a week. Unsubscribe any time.</p>
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Gino DeFalco · <a href="mailto:ginodefalco@gmail.com">ginodefalco@gmail.com</a></div></footer>
+
+<script>
+// Paste the form address from your email service between the quotes to turn signups on.
+// The service may also need a different field name than "email".
+const SIGNUP_URL = '';
+document.querySelectorAll('.signup').forEach(form => {
+  if (SIGNUP_URL) { form.action = SIGNUP_URL; form.method = 'post'; return; }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.querySelector('.msg').textContent = "Signup isn't connected yet, so nothing was sent.";
+  });
+});
+</script>
+</body>
+</html>
